@@ -1,0 +1,15 @@
+{
+  "title": "Fitzzle",
+  "language": "ko",
+  "icons": {
+    "icon": "/fitzzle-icon.png"
+  },
+  "description": "Explore an experimental fashion and objects archive through a pan-and-zoom catalogue, with interactive item details and flexible Field or Rows browsing.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
