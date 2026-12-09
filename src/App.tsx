@@ -7,6 +7,7 @@ import { placeOrbitLabel, visibleImageRect, type Rect } from './orbitLabels';
 import RewearBox from './RewearBox';
 import { coldTraits, isColdSuitable } from './coldOutfits';
 import WardrobeTransfer from './WardrobeTransfer';
+import defaultItems from './defaultWardrobe.json';
 
 type Category = 'top' | 'bottom' | 'outer' | 'dress' | 'shoes' | 'bag' | 'accessory';
 type Weather = 'dry' | 'rain' | 'cold' | 'mild' | 'hot';
@@ -25,41 +26,25 @@ const categoryNavigation: { value: Category | 'all'; label: string }[] = [
   { value: 'outer', label: 'OUTERWEAR' }, { value: 'dress', label: 'DRESSES' }, { value: 'shoes', label: 'SHOES' },
   { value: 'bag', label: 'BAGS' }, { value: 'accessory', label: 'ACCESSORIES' },
 ];
-type ItemSeed = [string, string, Category, string, string, Style[], WardrobeItem['formality'], number, number, number];
-const seeds: ItemSeed[] = [
-  ['oxford', '화이트 옥스퍼드 셔츠', 'top', 'white', '화이트', ['classic', 'minimal'], 'smart-casual', 440, 475, 260],
-  ['02', '코발트 나일론 셔츠', 'top', 'blue', '코발트', ['sporty', 'statement'], 'casual', 1080, 260, 350],
-  ['knit', '차콜 니트', 'top', 'gray', '차콜', ['minimal', 'classic'], 'smart-casual', 1870, 235, 250],
-  ['stripe', '스트라이프 롱슬리브', 'top', 'white', '스트라이프', ['casual', 'classic'], 'casual', 2560, 280, 265],
-  ['blouse', '테라코타 블라우스', 'top', 'red', '테라코타', ['romantic', 'statement'], 'smart-casual', 3080, 560, 250],
-  ['08', '블랙 와이드 팬츠', 'bottom', 'black', '블랙', ['minimal', 'street'], 'smart-casual', 1480, 670, 315],
-  ['denim', '인디고 스트레이트 데님', 'bottom', 'blue', '인디고', ['casual', 'classic'], 'casual', 2270, 690, 300],
-  ['skirt', '카키 카고 스커트', 'bottom', 'green', '카키', ['street', 'casual'], 'casual', 680, 1000, 250],
-  ['shorts', '아이보리 테일러드 쇼츠', 'bottom', 'white', '아이보리', ['minimal', 'classic'], 'smart-casual', 2790, 1040, 240],
-  ['trench', '샌드 트렌치', 'outer', 'beige', '샌드', ['classic', 'minimal'], 'formal', 200, 1490, 340],
-  ['bomber', '포레스트 봄버', 'outer', 'green', '포레스트', ['street', 'casual'], 'casual', 1010, 1390, 290],
-  ['blazer', '네이비 블레이저', 'outer', 'blue', '네이비', ['classic', 'minimal'], 'formal', 1860, 1150, 300],
-  ['shell', '실버 테크니컬 셸', 'outer', 'silver', '실버', ['sporty', 'statement'], 'casual', 3100, 1450, 300],
-  ['slip', '블랙 슬립 드레스', 'dress', 'black', '블랙', ['minimal', 'romantic'], 'smart-casual', 1440, 1690, 310],
-  ['midi', '레드 미디 드레스', 'dress', 'red', '레드', ['romantic', 'statement'], 'formal', 2530, 1640, 310],
-  ['11', '모노크롬 러너', 'shoes', 'white', '모노크롬', ['sporty', 'casual'], 'casual', 1120, 910, 200],
-  ['loafer', '브라운 로퍼', 'shoes', 'brown', '브라운', ['classic', 'minimal'], 'formal', 2230, 1410, 190],
-  ['boot', '실버 앵클 부츠', 'shoes', 'silver', '실버', ['statement', 'street'], 'smart-casual', 2870, 1880, 200],
-  ['06', '오렌지 미니백', 'bag', 'orange', '오렌지', ['statement', 'romantic'], 'smart-casual', 2720, 640, 190],
-  ['01', '블랙 크레센트백', 'bag', 'black', '블랙', ['minimal', 'classic'], 'smart-casual', 400, 1950, 235],
-  ['12', '올리브 토트', 'bag', 'green', '올리브', ['casual', 'minimal'], 'casual', 1700, 2060, 200],
-  ['10', '블랙 캡', 'accessory', 'black', '블랙', ['sporty', 'street'], 'casual', 790, 2070, 150],
-  ['07', '실버 링', 'accessory', 'silver', '실버', ['minimal', 'statement'], 'smart-casual', 1570, 345, 95],
-  ['scarf', '패턴 스카프', 'accessory', 'beige', '패턴', ['classic', 'romantic'], 'smart-casual', 2350, 2070, 180],
-];
-const seedWardrobe: WardrobeItem[] = seeds.map(([asset, name, category, color, colorLabel, style, formality, x, y, size], i) => ({
-  id: `fit-${String(i + 1).padStart(2, '0')}`, name, category, color, colorLabel, style, formality, x, y, size,
-  image: `/images/photographic/item-${String(i + 1).padStart(2, '0')}.png`,
-  ownership: [12, 14, 17, 20].includes(i) ? 'wish' : 'owned', rotation: ((i * 17) % 29) - 14,
-  season: [2, 9, 10, 11, 17].includes(i) ? ['spring', 'fall', 'winter'] : ['spring', 'summer', 'fall', 'winter'],
-  weather: [2, 9, 10, 11, 17].includes(i) ? ['dry', 'cold', 'mild', 'rain'] : ['dry', 'rain', 'cold', 'mild', 'hot'],
+const normalizedColor = (value: string): string => {
+  if (/블랙|검정|black/i.test(value)) return 'black';
+  if (/화이트|흰색|white/i.test(value)) return 'white';
+  if (/아이보리|베이지|ivory|beige/i.test(value)) return 'beige';
+  if (/그레이|회색|gray|grey/i.test(value)) return 'gray';
+  if (/브라운|갈색|brown/i.test(value)) return 'brown';
+  if (/레드|빨강|red/i.test(value)) return 'red';
+  return value || 'other';
+};
+const seedWardrobe: WardrobeItem[] = defaultItems.map((item, i) => ({
+  id: item.id, name: item.name, image: item.image,
+  ownership: item.ownership === 'wishlist' ? 'wish' : 'owned',
+  category: (item.category === 'skirt' ? 'bottom' : item.category === 'other' ? 'accessory' : item.category) as Category,
+  color: normalizedColor(item.color || ''), colorLabel: item.color || '기타', style: item.styleTags as Style[],
+  formality: /힐|구두|슬링백/.test(item.name) ? 'smart-casual' : 'casual',
+  season: ['spring', 'summer', 'fall', 'winter'], weather: ['dry', 'rain', 'cold', 'mild', 'hot'],
+  x: 500 + ((i * 743) % 2700), y: 550 + ((i * 479) % 1600), size: 300, rotation: 0,
 }));
-const removedItems = new Set([12]);
+const removedItems = new Set<number>();
 type SelectionMeta = { lastSelectedAt: string; inRewearBox: boolean; createdAt: string; rescuedAt?: string };
 const rewearKey = 'fitzzle.rewear.v1';
 const purchasedKey = 'fitzzle.purchased-wishes.v1';
@@ -73,7 +58,7 @@ function loadRewear(custom: SavedItem[]): Record<string, SelectionMeta> {
   try { const value = JSON.parse(localStorage.getItem('fitzzle.deleted-items.v1') || '[]'); if (Array.isArray(value)) deleted = value; } catch { /* No deleted items. */ }
   for (const id of deleted) delete saved[id];
   const now = Date.now(), current = new Date(now).toISOString();
-  const demo = new Map([['fit-03', 31], ['fit-08', 35], ['fit-11', 40], ['fit-23', 45]]);
+  const demo = new Map<string, number>();
   for (const item of [...seedWardrobe, ...custom.map(item => ({ id: item.id, ownership: item.ownership === 'wishlist' ? 'wish' : 'owned', createdAt: item.createdAt }))]) {
     if (deleted.includes(item.id)) continue;
     const old = saved[item.id];
@@ -93,12 +78,6 @@ const orbitArt: [number, number, number][] = [
   [2287, 2419, 330], [573, 2239, 260], [1815, 602, 280], [838, 613, 300],
 ];
 type Outfit = { items: number[]; score: number; key: string; title: string; reason: string; tags: string[]; visual: string };
-const completeLookCatalog = [
-  { visual: 'fit-look-a', items: [0, 5, 16, 19] },
-  { visual: 'fit-look-b', items: [2, 5, 15, 19] },
-  { visual: 'fit-look-c', items: [4, 5, 11, 16] },
-  { visual: 'fit-dress-trench-v2', items: [13, 9, 16, 19] },
-];
 const plans = ['출근', '약속', '산책', '데이트'];
 const moods = ['미니멀', '캐주얼', '포인트', '편안함', '로맨틱', '클래식', '스트리트', '스포티'];
 const control = 'inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] focus-visible:ring-offset-2';
@@ -173,13 +152,13 @@ function recommend(selected: number, conditions: Conditions | null, wardrobe: Wa
       + (c.plan === '약속' && item.formality === 'smart-casual' ? 4 : 0)
       + (c.mood === '미니멀' && neutral.has(item.color) ? 4 : 0)
       + (item.weather.includes(weather) ? 3 : -8)
-      + (weather === 'rain' && [1, 9, 15, 17].includes(i) ? 7 : 0);
+      + (weather === 'rain' && /스니커즈|운동화|부츠|트렌치/.test(item.name) ? 7 : 0);
   };
   const bases = [...by('top').flatMap(top => by('bottom').map(bottom => [top, bottom])), ...by('dress').map(dress => [dress])];
   const candidates: Outfit[] = [];
-  for (const base of bases) for (const shoes of by('shoes')) for (const outer of [-1, ...by('outer')]) for (const bag of by('bag')) {
+  for (const base of bases) for (const shoes of by('shoes')) for (const outer of [-1, ...by('outer')]) for (const bag of [-1, ...by('bag')]) {
     const accessory = wardrobe[selected].category === 'accessory' ? selected : -1;
-    const items = [...base, shoes, ...(outer < 0 ? [] : [outer]), bag, ...(accessory < 0 ? [] : [accessory])];
+    const items = [...base, shoes, ...(outer < 0 ? [] : [outer]), ...(bag < 0 ? [] : [bag]), ...(accessory < 0 ? [] : [accessory])];
     if (!items.includes(selected) || (weather === 'cold' && outer < 0)) continue;
     if (weather === 'cold') {
       // Tights, thermals and extra layers are not in the recipe, so do not
@@ -188,16 +167,16 @@ function recommend(selected: number, conditions: Conditions | null, wardrobe: Wa
     }
     if (campus && (outer < 0 || wardrobe[shoes].formality !== 'casual')) continue;
     if (formal && (base.length !== 2 || outer < 0 || wardrobe[base[0]].formality === 'casual' || wardrobe[outer].formality === 'casual')) continue;
-    if (christmasDate && (!(items.some(i => wardrobe[i].style.includes('romantic') || wardrobe[i].color === 'red') || (base.length === 2 && coldTraits(wardrobe[base[1]]).longSkirt)) || wardrobe[shoes].formality === 'casual' || wardrobe[bag].formality === 'casual' || (base.includes(0) && base.includes(5)))) continue;
+    if (christmasDate && (!(items.some(i => wardrobe[i].style.includes('romantic') || wardrobe[i].color === 'red') || (base.length === 2 && coldTraits(wardrobe[base[1]]).longSkirt)) || wardrobe[shoes].formality === 'casual' || (bag >= 0 && wardrobe[bag].formality === 'casual') || (base.some(i => /화이트.*셔츠/.test(wardrobe[i].name)) && base.some(i => /블랙.*슬랙스/.test(wardrobe[i].name))))) continue;
     if (weather === 'hot' && items.some(i => !wardrobe[i].weather.includes('hot'))) continue;
     const colors = new Set(items.map(i => wardrobe[i].color));
     const score = items.reduce((sum, i) => sum + scoreItem(i), 0) / items.length
       + (c.mood === '포인트' ? colors.size * 2 : -Math.max(0, colors.size - 3) * 2)
       + (weather === 'mild' && outer >= 0 ? 1 : 0)
-      + (formal && base.includes(0) ? 15 : 0) + (formal && base.includes(5) ? 15 : 0)
+      + (formal && base.some(i => /셔츠|블라우스/.test(wardrobe[i].name)) ? 15 : 0) + (formal && base.some(i => /슬랙스/.test(wardrobe[i].name)) ? 15 : 0)
       + (campus && outer >= 0 ? 8 : 0)
       + (weather === 'cold' && coldTraits(wardrobe[base[0]]).warmTop ? 10 : 0)
-      + (c.plan === '산책' && base.includes(6) ? 14 : 0);
+      + (c.plan === '산책' && base.some(i => /데님|청바지/.test(wardrobe[i].name)) ? 14 : 0);
     const main = wardrobe[base[0]], shoe = wardrobe[shoes];
     candidates.push({ items, score, key: items.join('-'), visual: '',
       title: filtered ? `${main.colorLabel} × ${shoe.colorLabel}, ${c.mood} ${c.plan} 룩` : `${main.colorLabel} × ${shoe.colorLabel}, 데일리 룩`,
@@ -215,10 +194,7 @@ function recommend(selected: number, conditions: Conditions | null, wardrobe: Wa
     const next = candidates.shift()!;
     if (!seen.has(next.key)) { results.push(next); seen.add(next.key); }
   }
-  return results.map(outfit => {
-    const exact = completeLookCatalog.find(look => look.items.length === outfit.items.length && look.items.every(i => outfit.items.includes(i)));
-    return { ...outfit, visual: exact?.visual || '' };
-  });
+  return results;
 }
 const position = (index: number, mode: string) => mode === 'orbit'
   ? { x: (orbitArt[index] || [500 + ((index * 743) % 2700), 550 + ((index * 479) % 1600), 300])[0], y: (orbitArt[index] || [500 + ((index * 743) % 2700), 550 + ((index * 479) % 1600), 300])[1] }
@@ -301,10 +277,10 @@ export default function App() {
     if (rescue) { setRescued(ids); window.setTimeout(() => setRescued([]), 1800); }
   };
   const [adding, setAdding] = useState(false);
-  const wardrobe = useMemo<WardrobeItem[]>(() => [...seedWardrobe.map(item => purchasedIds.includes(item.id) ? {...item, ownership:'owned' as const} : item), ...customItems.map((item, i): WardrobeItem => ({
+  const wardrobe = useMemo<WardrobeItem[]>(() => [...seedWardrobe.filter(item => !customItems.some(custom => custom.id === item.id)).map(item => purchasedIds.includes(item.id) ? {...item, ownership:'owned' as const} : item), ...customItems.map((item, i): WardrobeItem => ({
     id: item.id, image: item.image, name: item.name, ownership: item.ownership === 'wishlist' ? 'wish' : 'owned',
     category: (item.category === 'skirt' ? 'bottom' : item.category === 'other' ? 'accessory' : item.category) as Category,
-    color: item.color || 'other', colorLabel: item.color || '기타', style: item.styleTags as Style[], season: ['spring', 'summer', 'fall', 'winter'],
+    color: normalizedColor(item.color || ''), colorLabel: item.color || '기타', style: item.styleTags as Style[], season: ['spring', 'summer', 'fall', 'winter'],
     formality: 'casual', weather: ['dry', 'rain', 'cold', 'mild', 'hot'], x: 500 + ((i * 743) % 2700), y: 550 + ((i * 479) % 1600), size: 300, rotation: 0,
   }))], [customItems,purchasedIds]);
   const [mode, setMode] = useState<'orbit' | 'list'>('orbit');

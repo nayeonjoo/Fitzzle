@@ -1,0 +1,159 @@
+[
+  {
+    "id": "ac1dc3a9-cf40-45f2-bbd9-71ce9431f277",
+    "name": "플랫슈즈",
+    "category": "shoes",
+    "ownership": "owned",
+    "color": "블랙",
+    "styleTags": [
+      "minimal",
+      "casual",
+      "romantic"
+    ],
+    "image": "/images/default-wardrobe/item-01.png"
+  },
+  {
+    "id": "5b43e6b3-da16-41de-a0f4-748a4b41e36c",
+    "name": "리본 슬링백 구두",
+    "category": "shoes",
+    "ownership": "owned",
+    "color": "아이보리",
+    "styleTags": [
+      "romantic",
+      "classic",
+      "minimal"
+    ],
+    "image": "/images/default-wardrobe/item-02.png"
+  },
+  {
+    "id": "cd631a69-9278-4333-a8e3-5aa06ce580ac",
+    "name": "블랙 롱 스커트",
+    "category": "skirt",
+    "ownership": "owned",
+    "color": "검정색",
+    "styleTags": [
+      "classic",
+      "minimal",
+      "casual"
+    ],
+    "image": "/images/default-wardrobe/item-03.png"
+  },
+  {
+    "id": "15e17f13-80ff-4fbb-8ee0-491a70a042fb",
+    "name": "아이보리 퍼 자켓",
+    "category": "outer",
+    "ownership": "owned",
+    "color": "아이보리",
+    "styleTags": [
+      "casual",
+      "minimal",
+      "classic"
+    ],
+    "image": "/images/default-wardrobe/item-04.webp"
+  },
+  {
+    "id": "c05d4ba9-2792-4697-a422-d9237c2cb0e8",
+    "name": "브라운 앙고라 니트",
+    "category": "top",
+    "ownership": "wishlist",
+    "color": "브라운",
+    "styleTags": [
+      "casual",
+      "minimal",
+      "romantic"
+    ],
+    "image": "/images/default-wardrobe/item-05.webp"
+  },
+  {
+    "id": "c681a3ad-2ea7-48f2-86db-c2cdb54741bb",
+    "name": "그레이 긴팔 티셔츠",
+    "category": "top",
+    "ownership": "owned",
+    "color": "그레이",
+    "styleTags": [
+      "casual",
+      "minimal",
+      "sporty"
+    ],
+    "image": "/images/default-wardrobe/item-06.webp"
+  },
+  {
+    "id": "fa94f77a-705c-4a33-a798-c118bc413a3d",
+    "name": "그레이 배색 티셔츠",
+    "category": "top",
+    "ownership": "owned",
+    "color": "그레이",
+    "styleTags": [
+      "casual",
+      "minimal",
+      "sporty"
+    ],
+    "image": "/images/default-wardrobe/item-07.webp"
+  },
+  {
+    "id": "d1db03de-bf0d-496f-9790-f173f09aa9de",
+    "name": "블랙 부츠컷 데님 팬츠",
+    "category": "bottom",
+    "ownership": "owned",
+    "color": "블랙",
+    "styleTags": [
+      "casual",
+      "street"
+    ],
+    "image": "/images/default-wardrobe/item-08.webp"
+  },
+  {
+    "id": "7c21dec2-1aac-4982-ba97-55d197e161c0",
+    "name": "블랙 미니스커트",
+    "category": "skirt",
+    "ownership": "owned",
+    "color": "블랙",
+    "styleTags": [
+      "minimal",
+      "casual",
+      "classic",
+      "romantic"
+    ],
+    "image": "/images/default-wardrobe/item-09.webp"
+  },
+  {
+    "id": "4aeb990e-eb21-4586-a9c7-f42a4a42da4c",
+    "name": "화이트 캉캉 스커트",
+    "category": "skirt",
+    "ownership": "wishlist",
+    "color": "화이트",
+    "styleTags": [
+      "romantic",
+      "casual",
+      "minimal"
+    ],
+    "image": "/images/default-wardrobe/item-10.webp"
+  },
+  {
+    "id": "cf1427de-cad6-47d6-b12c-b7e95ea28302",
+    "name": "블랙 스틸레토 힐",
+    "category": "shoes",
+    "ownership": "wishlist",
+    "color": "블랙",
+    "styleTags": [
+      "classic",
+      "minimal",
+      "romantic"
+    ],
+    "image": "/images/default-wardrobe/item-11.webp"
+  },
+  {
+    "id": "a8ab7dcc-b46c-4707-ad51-b44d926d218f",
+    "name": "블랙 아디다스 스니커즈",
+    "category": "shoes",
+    "ownership": "owned",
+    "color": "블랙",
+    "styleTags": [
+      "casual",
+      "sporty",
+      "classic",
+      "street"
+    ],
+    "image": "/images/default-wardrobe/item-12.webp"
+  }
+]
